@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empresas Wayne · Hardware, Mantenimiento y Computadoras</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#12163a;--bg2:#1c2152;--card:#232a66;--ink:#f4f5ff;--mute:#aab0e0;--violet:#6c4dff;--coral:#ff5d73;--sun:#ffc933;--mint:#2ee6a6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);line-height:1.5}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+a{color:inherit}
+button,input,select{font:inherit}
+.hidden{display:none!important}
+
+/* ---------- Pantallas de acceso ---------- */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 15% 10%,#3a2bb8 0,transparent 45%),radial-gradient(circle at 90% 90%,#b0245a 0,transparent 45%),var(--bg)}
+.panel{width:100%;max-width:440px;background:var(--bg2);border:2px solid var(--violet);border-radius:22px;padding:28px}
+.panel h1{font-size:1.9rem;font-weight:800}
+.panel p{color:var(--mute);margin:0 0 18px}
+label{display:block;font-size:.85rem;color:var(--mute);margin:14px 0 6px}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #3a4291;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--violet),var(--coral))}
+.btn.alt{background:var(--card);border:2px solid var(--violet)}
+.btn.bio{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--violet);font-weight:600}
+.btn.bio b{display:block;font-weight:800}
+.btn.bio small{color:var(--mute);font-weight:400}
+.btn.bio .ico{font-size:1.7rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.msg{min-height:1.4em;margin-top:12px;font-size:.9rem}
+.msg.err{color:var(--coral)}.msg.ok{color:var(--mint)}
+.sep{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.8rem;margin:18px 0 4px}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:#3a4291}
+.code-row{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
+.code-row input{width:100%;text-align:center;font-size:1.4rem;font-weight:800;padding:12px 0;letter-spacing:0}
+.who{font-size:.9rem;color:var(--sun);margin-bottom:6px}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;margin-top:14px;padding:0}
+
+/* ---------- Sitio ---------- */
+header.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(18,22,58,.95);border-bottom:2px solid var(--violet);padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.logo{font-weight:800;font-size:1.1rem}
+nav{display:flex;gap:14px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mute);font-size:.9rem}
+nav a:hover{color:var(--sun)}
+.out{padding:8px 12px;border-radius:10px;border:2px solid var(--coral);background:none;color:var(--ink);cursor:pointer;font-size:.8rem;white-space:nowrap}
+.hero{padding:56px 20px 48px;max-width:980px;margin:auto}
+.hero h2{font-size:clamp(2rem,7vw,3.6rem);font-weight:800;max-width:14ch}
+.hero p{color:var(--mute);max-width:46ch}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hero .btn{width:auto;padding:13px 22px;margin:0;text-decoration:none}
+section.s{max-width:980px;margin:auto;padding:36px 20px}
+section.s h2{font-size:1.6rem;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{background:var(--card);border-radius:18px;padding:18px;border-left:6px solid var(--c,var(--violet))}
+.item:nth-child(4n+1){--c:var(--violet)}.item:nth-child(4n+2){--c:var(--coral)}.item:nth-child(4n+3){--c:var(--sun)}.item:nth-child(4n){--c:var(--mint)}
+.item .e{font-size:1.8rem}
+.item h3{font-size:1.05rem;margin:.3em 0}
+.item p{margin:0 0 10px;color:var(--mute);font-size:.9rem}
+.price{font-weight:800;color:var(--sun)}
+.note{color:var(--mute);font-size:.8rem;margin-top:14px}
+.contact{display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
+@media(min-width:700px){.contact{grid-template-columns:1.2fr 1fr}}
+.qrbox{background:#fff;padding:14px;border-radius:16px;width:fit-content}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:28px 20px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- PASO 1: datos iniciales -->
+<main id="gate-info" class="gate hidden">
+  <div class="panel">
+    <h1>Empresas Wayne</h1>
+    <p>Cuéntanos un poco sobre ti para atenderte mejor.</p>
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" autocomplete="name">
+    <label for="edad">Edad</label>
+    <input id="edad" type="number" min="1" max="120" inputmode="numeric">
+    <label for="oficio">¿A qué te dedicas?</label>
+    <input id="oficio">
+    <label for="busca">¿Qué estás buscando?</label>
+    <select id="busca">
+      <option value="">Selecciona una opción</option>
+      <option>Una computadora</option><option>Teclados</option><option>Memorias</option>
+      <option>Audífonos</option><option>Mouse</option><option>Otras piezas de hardware</option><option>Mantenimiento</option>
+    </select>
+    <label for="correo">Correo electrónico</label>
+    <input id="correo" type="email" autocomplete="email">
+    <button class="btn" id="btn-continuar">Continuar</button>
+    <div class="msg err" id="msg-info" role="alert"></div>
+  </div>
+</main>
+
+<!-- PASO 2: iniciar sesión -->
+<main id="gate-login" class="gate hidden">
+  <div class="panel">
+    <div class="who" id="who"></div>
+    <h1>Inicia sesión</h1>
+    <p id="login-sub">Elige cómo quieres entrar.</p>
+
+    <button class="btn bio" id="btn-huella"><span class="ico">👆</span><span><b>Huella digital</b><small id="huella-sub">Usa el sensor de tu dispositivo</small></span></button>
+    <button class="btn bio" id="btn-face"><span class="ico">🙂</span><span><b>Face ID</b><small id="face-sub">Usa el reconocimiento facial de tu dispositivo</small></span></button>
+
+    <div class="sep">o con tu código</div>
+    <label for="c0" id="code-label">Código de 6 dígitos</label>
+    <div class="code-row" id="code-row">
+      <input id="c0" inputmode="numeric" maxlength="1" aria-label="Dígito 1" autocomplete="one-time-code">
+      <input id="c1" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+      <input id="c2" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+      <input id="c3" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+      <input id="c4" inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+      <input id="c5" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+    </div>
+    <button class="btn" id="btn-codigo">Entrar con código</button>
+    <div class="msg" id="msg-login" role="status"></div>
+    <button class="link" id="btn-cambiar">No soy yo / cambiar datos</button>
+  </div>
+</main>
+
+<!-- SITIO -->
+<div id="site" class="hidden">
+  <header class="nav">
+    <span class="logo">⚡ Empresas Wayne</span>
+    <nav>
+      <a href="#hardware">Hardware</a><a href="#computadoras">Computadoras</a><a href="#mantenimiento">Mantenimiento</a><a href="#contacto">Atención</a><a href="#qr">QR</a>
+    </nav>
+    <button class="out" id="btn-salir">Cerrar sesión</button>
+  </header>
+
+  <section class="hero">
+    <p id="hola">Hola 👋</p>
+    <h2>Tecnología que potencia tu mundo</h2>
+    <p>Venta de computadoras, piezas de hardware, accesorios y servicio de mantenimiento. Todo en un solo lugar.</p>
+    <div class="row">
+      <a class="btn" href="#hardware">Ver productos</a>
+      <a class="btn alt" href="#contacto">Contáctanos</a>
+    </div>
+  </section>
+
+  <section class="s" id="hardware">
+    <h2>🛒 Piezas y accesorios</h2>
+    <div class="grid">
+      <div class="item"><div class="e">⌨️</div><h3>Teclados</h3><p>Mecánicos, inalámbricos y gamer con luz RGB.</p><div class="price">Desde $350</div></div>
+      <div class="item"><div class="e">🧠</div><h3>Memorias RAM</h3><p>DDR4 y DDR5 para laptop y escritorio.</p><div class="price">Desde $480</div></div>
+      <div class="item"><div class="e">🎧</div><h3>Audífonos</h3><p>Con micrófono, diadema y Bluetooth.</p><div class="price">Desde $250</div></div>
+      <div class="item"><div class="e">🖱️</div><h3>Mouse</h3><p>Ópticos, ergonómicos y gamer.</p><div class="price">Desde $120</div></div>
+      <div class="item"><div class="e">💾</div><h3>Discos SSD / HDD</h3><p>Más velocidad y más espacio.</p><div class="price">Desde $550</div></div>
+      <div class="item"><div class="e">🎮</div><h3>Tarjetas de video</h3><p>Para juegos, diseño y edición.</p><div class="price">Desde $2,800</div></div>
+      <div class="item"><div class="e">🔌</div><h3>Fuentes y gabinetes</h3><p>Energía y espacio para tu equipo.</p><div class="price">Desde $600</div></div>
+      <div class="item"><div class="e">🖥️</div><h3>Monitores</h3><p>Full HD y alta tasa de refresco.</p><div class="price">Desde $1,900</div></div>
+    </div>
+  </section>
+
+  <section class="s" id="computadoras">
+    <h2>💻 Venta de computadoras</h2>
+    <div class="grid">
+      <div class="item"><div class="e">📚</div><h3>Básica</h3><p>Ideal para estudio y oficina. Procesador de entrada, 8 GB RAM, SSD.</p><div class="price">Desde $7,500</div></div>
+      <div class="item"><div class="e">🚀</div><h3>Profesional</h3><p>Diseño, programación y multitarea. 16 GB RAM, SSD rápido.</p><div class="price">Desde $13,500</div></div>
+      <div class="item"><div class="e">🔥</div><h3>Gamer</h3><p>Tarjeta de video dedicada, 16–32 GB RAM, enfriamiento líquido.</p><div class="price">Desde $22,000</div></div>
+      <div class="item"><div class="e">🛠️</div><h3>Armada a tu medida</h3><p>Dinos tu presupuesto y la armamos a tu gusto.</p><div class="price">Cotiza gratis</div></div>
+    </div>
+  </section>
+
+  <section class="s" id="mantenimiento">
+    <h2>🔧 Mantenimiento</h2>
+    <div class="grid">
+      <div class="item"><div class="e">🧹</div><h3>Limpieza y mantenimiento</h3><p>Limpieza interna, cambio de pasta térmica.</p><div class="price">Desde $350</div></div>
+      <div class="item"><div class="e">🛡️</div><h3>Formateo e instalación</h3><p>Sistema operativo, programas y antivirus.</p><div class="price">Desde $300</div></div>
+      <div class="item"><div class="e">⚙️</div><h3>Reparación y upgrade</h3><p>Cambio de piezas y mejoras de rendimiento.</p><div class="price">Desde $250</div></div>
+    </div>
+    <p class="note">* Precios de ejemplo en pesos mexicanos (MXN); pueden variar según el modelo y disponibilidad.</p>
+  </section>
+
+  <section class="s" id="contacto">
+    <div class="contact">
+      <div>
+        <h2>📞 Atención al cliente</h2>
+        <h3>Estamos para ayudarte</h3>
+        <p>📱 Teléfono: <a href="tel:+525627240688">5627240688</a></p>
+        <p>✉️ Correo: <a href="mailto:empresa0wayne07@gmail.com">empresa0wayne07@gmail.com</a></p>
+        <p>🌐 Sucursal: venta en línea</p>
+        <a class="btn" style="display:inline-block;width:auto;padding:13px 22px;text-decoration:none" href="mailto:empresa0wayne07@gmail.com">Escribirnos</a>
+      </div>
+      <div id="qr">
+        <h3>Escanea y abre esta página</h3>
+        <p style="color:var(--mute)">Apunta la cámara de tu celular al código QR.</p>
+        <div class="qrbox" id="qrcode"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Empresas Wayne · Todos los derechos reservados</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var K = {perfil:'wayne_perfil', cred:'wayne_cred', code:'wayne_code', lock:'wayne_lock'};
+  var enc = new TextEncoder();
+
+  // ---- almacenamiento seguro (try/catch) ----
+  function get(k,s){try{return (s?sessionStorage:localStorage).getItem(k)}catch(e){return null}}
+  function set(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,v)}catch(e){}}
+  function del(k,s){try{(s?sessionStorage:localStorage).removeItem(k)}catch(e){}}
+  function getJSON(k){try{return JSON.parse(get(k))}catch(e){return null}}
+
+  // ---- utilidades ----
+  function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)))}
+  function unb64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+  async function hash(txt,salt){
+    var d = await crypto.subtle.digest('SHA-256', enc.encode(salt+':'+txt));
+    return b64(d);
+  }
+  function msg(t,type){var m=$('msg-login');m.textContent=t;m.className='msg '+(type||'')}
+
+  // ---- pantallas ----
+  function show(which){
+    ['gate-info','gate-login','site'].forEach(function(id){$(id).classList.toggle('hidden',id!==which)});
+    window.scrollTo(0,0);
+  }
+  function enterSite(){
+    set('wayne_sesion','1',true);
+    var p = getJSON(K.perfil);
+    if(p && p.nombre) $('hola').textContent = 'Hola, '+p.nombre.split(' ')[0]+' 👋';
+    show('site');
+    if(!$('qrcode').hasChildNodes() && window.QRCode){
+      new QRCode($('qrcode'),{text:location.href.split('#')[0],width:170,height:170});
+    }
+  }
+
+  // ---- PASO 1 ----
+  $('btn-continuar').onclick = function(){
+    var p = {nombre:$('nombre').value.trim(), edad:$('edad').value.trim(), oficio:$('oficio').value.trim(), busca:$('busca').value, correo:$('correo').value.trim()};
+    var m = $('msg-info');
+    if(!p.nombre||!p.edad||!p.oficio||!p.busca||!p.correo){m.textContent='Completa todos los campos.';return}
+    if(!/^\S+@\S+\.\S+$/.test(p.correo)){m.textContent='Escribe un correo válido.';return}
+    // Si cambia de correo, se reinicia el acceso
+    var prev = getJSON(K.perfil);
+    if(prev && prev.correo !== p.correo){del(K.cred);del(K.code)}
+    set(K.perfil, JSON.stringify(p));
+    m.textContent='';
+    openLogin();
+  };
+
+  // ---- PASO 2 ----
+  var codeInputs = [0,1,2,3,4,5].map(function(i){return $('c'+i)});
+  codeInputs.forEach(function(inp,i){
+    inp.addEventListener('input',function(){
+      inp.value = inp.value.replace(/\D/g,'').slice(-1);
+      if(inp.value && codeInputs[i+1]) codeInputs[i+1].focus();
+    });
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Backspace' && !inp.value && codeInputs[i-1]) codeInputs[i-1].focus();
+      if(e.key==='Enter') $('btn-codigo').click();
+    });
+    inp.addEventListener('paste',function(e){
+      var t=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);
+      if(!t) return; e.preventDefault();
+      t.split('').forEach(function(ch,j){codeInputs[j].value=ch});
+      (codeInputs[Math.min(t.length,5)]).focus();
+    });
+  });
+  function readCode(){return codeInputs.map(function(i){return i.value}).join('')}
+  function clearCode(){codeInputs.forEach(function(i){i.value=''});codeInputs[0].focus()}
+
+  function openLogin(){
+    var p = getJSON(K.perfil)||{};
+    $('who').textContent = p.nombre ? p.nombre+' · '+p.correo : '';
+    var hasCode = !!get(K.code), hasBio = !!get(K.cred);
+    $('code-label').textContent = hasCode ? 'Tu código de 6 dígitos' : 'Crea un código de 6 dígitos';
+    $('btn-codigo').textContent = hasCode ? 'Entrar con código' : 'Guardar código y entrar';
+    $('login-sub').textContent = (hasCode||hasBio) ? 'Elige cómo quieres entrar.' : 'Es tu primera vez: crea tu código o activa tu huella / rostro.';
+    $('huella-sub').textContent = hasBio ? 'Usa el sensor de tu dispositivo' : 'Activar y entrar con huella';
+    $('face-sub').textContent = hasBio ? 'Usa el reconocimiento facial de tu dispositivo' : 'Activar y entrar con rostro';
+    msg('');
+    show('gate-login');
+    clearCode();
+  }
+
+  // ---- código ----
+  function lockedLeft(){var t=parseInt(get(K.lock)||'0',10);return Math.max(0,Math.ceil((t-Date.now())/1000))}
+  var fails = 0;
+  $('btn-codigo').onclick = async function(){
+    var left = lockedLeft();
+    if(left>0){msg('Demasiados intentos. Espera '+left+' s.','err');return}
+    var c = readCode();
+    if(c.length!==6){msg('Escribe los 6 dígitos.','err');return}
+    var salt = (getJSON(K.perfil)||{}).correo||'wayne';
+    var h = await hash(c,salt);
+    var saved = get(K.code);
+    if(!saved){ set(K.code,h); msg('Código guardado.','ok'); enterSite(); return }
+    if(saved===h){ fails=0; enterSite(); return }
+    fails++;
+    if(fails>=3){set(K.lock,String(Date.now()+30000));fails=0;msg('Código incorrecto. Bloqueado 30 s.','err')}
+    else msg('Código incorrecto. Intentos restantes: '+(3-fails),'err');
+    clearCode();
+  };
+
+  // ---- huella / Face ID (WebAuthn: el dispositivo usa su biometría) ----
+  async function biometric(){
+    if(!window.PublicKeyCredential || !navigator.credentials){
+      msg('Tu navegador no admite acceso biométrico. Usa el código.','err');return;
+    }
+    try{
+      var ok = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      if(!ok){msg('Este dispositivo no tiene huella ni Face ID configurados. Usa el código.','err');return}
+    }catch(e){}
+    var p = getJSON(K.perfil)||{};
+    var saved = get(K.cred);
+    var challenge = crypto.getRandomValues(new Uint8Array(32));
+    try{
+      if(!saved){
+        var cred = await navigator.credentials.create({publicKey:{
+          challenge:challenge,
+          rp:{name:'Empresas Wayne'},
+          user:{id:enc.encode(p.correo||'cliente'),name:p.correo||'cliente',displayName:p.nombre||'Cliente'},
+          pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+          authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
+          timeout:60000
+        }});
+        set(K.cred,b64(cred.rawId));
+      } else {
+        await navigator.credentials.get({publicKey:{
+          challenge:challenge,
+          allowCredentials:[{type:'public-key',id:unb64(saved),transports:['internal']}],
+          userVerification:'required',
+          timeout:60000
+        }});
+      }
+      enterSite();
+    }catch(e){
+      if(e && e.name==='NotAllowedError') msg('Se canceló o no se reconoció. Inténtalo de nuevo o usa el código.','err');
+      else if(e && e.name==='InvalidStateError') msg('Ya hay un acceso registrado en este dispositivo.','err');
+      else msg('No se pudo usar la biometría aquí. Usa el código.','err');
+    }
+  }
+  $('btn-huella').onclick = biometric;
+  $('btn-face').onclick = biometric;
+
+  // ---- salir / cambiar ----
+  $('btn-salir').onclick = function(){del('wayne_sesion',true);openLogin()};
+  $('btn-cambiar').onclick = function(){
+    del(K.perfil);del(K.cred);del(K.code);del('wayne_sesion',true);
+    show('gate-info');
+  };
+
+  // ---- inicio ----
+  if(get('wayne_sesion',true)) enterSite();
+  else if(getJSON(K.perfil)) openLogin();
+  else show('gate-info');
+})();
+</script>
+</body>
+</html>
